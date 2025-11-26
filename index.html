@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>متجر السيارات — بيع وشراء</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">سوق الكل — بيع &amp; شراء</div>
+      <div class="header-actions">
+        <button id="btnOpenAuth" class="btn">حساب</button>
+        <button id="btnOpenAdd" class="btn btn-primary">أضف إعلان</button>
+        <button id="btnOpenCart" class="btn btn-cart">🛒 <span id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <aside class="panel filters">
+      <h3>فلترة البحث</h3>
+      <input id="search" class="input" placeholder="ابحث بالعنوان أو الماركة أو الوصف" />
+      <select id="catFilter" class="input">
+        <option value="">كل التصنيفات</option>
+        <option value="سيدان">سيدان</option>
+        <option value="SUV">SUV</option>
+        <option value="رياضية">رياضية</option>
+        <option value="فاخرة">فاخرة</option>
+        <option value="اقتصادية">اقتصادية</option>
+      </select>
+      <div class="grid-2">
+        <input id="minPrice" class="input" type="number" placeholder="أدنى سعر" />
+        <input id="maxPrice" class="input" type="number" placeholder="أقصى سعر" />
+      </div>
+      <label>ترتيب:</label>
+      <select id="sort" class="input">
+        <option value="new">الأحدث أولاً</option>
+        <option value="price_asc">السعر: من الأقل</option>
+        <option value="price_desc">السعر: من الأعلى</option>
+      </select>
+      <button id="btnClearFilters" class="btn btn-outline full">مسح الفلاتر</button>
+    </aside>
+
+    <section class="panel listings-panel">
+      <div class="toolbar">
+        <h2>الإعلانات</h2>
+        <div id="resultsInfo" class="muted"></div>
+      </div>
+      <div id="grid" class="cards-grid"></div>
+      <div id="noResults" class="muted hidden">لا توجد نتائج.</div>
+    </section>
+
+    <aside class="panel right-panel">
+      <div id="authPanel" class="auth-panel">
+        <!-- يظهر هنا: تسجيل / معلومات المستخدم -->
+      </div>
+
+      <h4>سلة التسوق</h4>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>الإجمالي: <span id="cartTotal">0</span></div>
+        <div class="cart-actions">
+          <button id="btnClearCart" class="btn btn-outline">تفريغ السلة</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- مودال: تسجيل / حساب -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>حساب البائع / الدخول</h3>
+      <form id="authForm" class="form">
+        <input id="userName" class="input" placeholder="اسمك (سيظهر كبائع)" required />
+        <input id="userPhone" class="input" placeholder="رقم الهاتف (مطلوب)" required />
+        <input id="userEmail" class="input" placeholder="البريد الإلكتروني (اختياري)" />
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">حفظ الحساب</button>
+          <button type="button" id="btnCloseAuth" class="btn btn-outline">إغلاق</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال: إضافة / تعديل إعلان -->
+  <div id="addModal" class="modal hidden">
+    <div class="modal-box large">
+      <h3 id="addTitle">إضافة إعلان جديد</h3>
+      <form id="addForm" class="form" enctype="multipart/form-data">
+        <input id="adTitle" class="input" placeholder="عنوان الإعلان (مثال: تويوتا كورولا 2018)" required />
+        <div class="grid-2">
+          <input id="adBrand" class="input" placeholder="الماركة" />
+          <input id="adCategory" class="input" placeholder="التصنيف (مثال: سيدان/ SUV)" />
+        </div>
+        <div class="grid-3">
+          <input id="adModel" class="input" placeholder="الموديل" />
+          <input id="adYear" class="input" type="number" placeholder="سنة الصنع" />
+          <input id="adPrice" class="input" type="number" placeholder="السعر" required />
+        </div>
+
+        <input id="adPhone" class="input" placeholder="رقم هاتف البائع (مطلوب)" required />
+
+        <label>رفع صور (عدة صور ممكنة)</label>
+        <input id="adImages" type="file" accept="image/*" multiple class="input-file" />
+        <input id="adImgUrl" class="input" placeholder="أو رابط صورة (اختياري)" />
+
+        <textarea id="adDescription" class="input" placeholder="وصف الإعلان"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">حفظ</button>
+          <button type="button" id="btnCancelAdd" class="btn btn-outline">إلغاء</button>
+        </div>
+
+        <div id="previewImages" class="preview-images"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال: تفاصيل الإعلان -->
+  <div id="detailsModal" class="modal hidden">
+    <div class="modal-box large">
+      <button id="closeDetails" class="close-btn">✕</button>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 متجر الكل — بيع وشراء</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
